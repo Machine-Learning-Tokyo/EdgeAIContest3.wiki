@@ -1,6 +1,6 @@
 # Introduction
 
-<img align="left" src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/nopic.png" alt="nopic" width="550"/>
+<img align="left" src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/nopic.png" alt="nopic" width="400"/>
 MLT is a Tokyo-based nonprofit organization dedicated to democratizing Machine Learning. We are a team of ML Engineers and Researchers and a community of more than 6000 people.
 Our mission is to create, grow and sustain an inclusive, collaborative and engineering focused environment for students and professionals. Together we facilitate opportunities to learn, study and work on Machine Learning and Deep Learning projects and support individuals to reach their fullest potential.
 
@@ -14,7 +14,7 @@ On top of that, the field of [MoT](https://en.wikipedia.org/wiki/Multiple_object
 
 After 3 months of hard and fully remote work, we achieved a third position in the competition, over 35 teams (total of 305 participants). We would like to congratulate all the other teams for the hard competition as even at the very last minute we were at the 5th position. Some solutions were disclosed in the [competition forum](https://signate.jp/competitions/256/discussions/solution-of-irafm-ai-team).
 
-![final_ranking.png](Signate_final_results.png)
+![final_ranking.png](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/Signate_final_results.png)
 
 The following section will explain the contest content, then we will detail our solution architecture, and finally sum-up the learned lesson on this context.
 
@@ -28,13 +28,13 @@ The purpose of the competition was to develop a robust object tracking subject u
 
 We were given a total of 25 videos (each video consisting of 600 frames), with separate annotation files.
 
-number of images per class ?
+The number of images per class is as follow:
 
-![overview](notebook/all_video.png)
+![overview](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/notebook/all_video.png)
 
 No test set were provided, all the evaluation was done on Signate side, as we upload our source code for each submission. The criteria for evaluation was composed into 2 parts an Object Detection score (IoU) and a Tracking evaluation match-mismatch combine into 1 score: MOTA. Please check the evaluation details on [the competition page](https://signate.jp/competitions/256#evaluation).
 
-![mota](MOTA_formula.png)
+![mota](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/MOTA_formula.png)
 evaluation metric - MOTA
 
 
