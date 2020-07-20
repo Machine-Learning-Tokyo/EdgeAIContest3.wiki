@@ -1,8 +1,8 @@
 # Introduction
 
-<img align="left" src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/nopic.png" alt="nopic" width="300"/>
+<img align="left" src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/mlt-logo.png" alt="nopic" width="300"/>
 MLT is a Tokyo-based nonprofit organization dedicated to democratizing Machine Learning. We are a team of ML Engineers and Researchers and a community of more than 6000 people.
-Our mission is to create, grow and sustain an inclusive, collaborative, and engineering-focused environment for students and professionals. Together we facilitate opportunities to learn, study, and work on Machine Learning and Deep Learning projects and support individuals to reach their fullest potential.
+Our mission is to create, grow, and sustain an inclusive, collaborative, and engineering-focused environment for students and professionals. Together we facilitate opportunities to learn, study, and work on Machine Learning and Deep Learning projects and support individuals to reach their fullest potential.
 
 In this path of learning practical skills and experience, we encourage everyone to take part in collaborative projects and competitions (*example ~ Agriculture project- ...*).
 This blog summarizes our (5 MLT members) work and experience for taking part in the [The 3rd AI Edge Contest (Algorithm Contest 2)](https://signate.jp/competitions/256).
@@ -14,7 +14,7 @@ On top of that, the field of [MoT](https://en.wikipedia.org/wiki/Multiple_object
 
 After 3 months of hard and fully remote work, we achieved the third position in the competition, over 35 teams (total of 305 participants). We would like to congratulate all the other teams for the hard competition as even at the very last minute we were in the 5th position. Some solutions were disclosed in the [competition forum](https://signate.jp/competitions/256/discussions/solution-of-irafm-ai-team).
 
-![final_ranking.png](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/Signate_final_results.png)
+![final_ranking.png](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/Signate_final_results.png)
 
 The following section will explain the contest content, then we will detail our solution architecture, and finally sum-up the learned lesson on this context.
 
@@ -30,11 +30,11 @@ We were given a total of 25 videos (each video consisting of 600 frames), with s
 
 The number of images per class is as follow:
 
-![overview](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/notebook/all_video.png)
+![overview](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/notebook/all_video.png)
 
 No test set was provided, all the evaluation was done on Signate side, as we upload our source code for each submission. The criteria for evaluation were composed into 2 parts an Object Detection score (IoU) and a Tracking evaluation match-mismatch combine into 1 score: MOTA. Please check the evaluation details on [the competition page](https://signate.jp/competitions/256#evaluation).
 
-![mota](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/MOTA_formula.png)
+![mota](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/MOTA_formula.png)
 evaluation metric - MOTA
 
 
@@ -68,7 +68,7 @@ There are mainly two types of deep learning-based object detection algorithms:
 
 - single-stage/single-shot object detectors: SSD, YOLO, RetinaNet.
 
-![overview](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/notebook/overview.png)
+![overview](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/notebook/overview.png)
 
 Since single-stage object detectors are faster and this contest was about edge AI, we decided to use single-stage object detector - RetinaNet because it is really efficient with dense and small scale objects while assuring fast inference for edge device application as being a single stage detector and we already had an experience on training RetinaNet model. Please have a look at [the annotated paper](https://github.com/Machine-Learning-Tokyo/papers-with-annotations/blob/master/object-detection/RetinaNet.pdf) to learn more about this architecture.
 
@@ -106,8 +106,8 @@ For matching costs, we utilized several features as:
 
 Our tracker keeps all the history of object tracking and estimates the next position of each object in the next frame by linear or quadratic regression.
 
-Then, the tracker tries to match objects with close position, similar size and similar image as much as possible.
-During object matching, the tracker also takes into account the object appearance and disappearance.
+Then, the tracker tries to match objects with the close position, similar size, and similar image as much as possible.
+During object matching, the tracker also takes into account the object's appearance and disappearance.
 
 We added some virtual objects where the objects matched to these virtual objects are regarded as newly appeared or disappeared.
 
@@ -118,19 +118,19 @@ The disappeared objects are also kept in the tracker for a while and can be matc
 - Test time augmentations: during the inference instead of feeding the original image only, we fed the batch of images: original image + augmented versions. As for the test time augmentation, we have tried `horizontal flip`, `brightening`, `darkening`, `right/left crop: crop the right/left region of an image`. Among these test time augmentations, we find that only a horizontal flip is helpful. We could not exploit all of them because of restricted inference time per frame.
 
 
-- Confidence scores: we have fixed the confidence threshold as `0.5` for original image predictions. However, for flipped version (basically for every test time augmentations we have tried) of the image, we defined a new parameter - `conf_score_bias=0.1` -  which is added to `0.5` to yield a confidence threshold for predictions from flipped version of input image. This parameter (`conf_score_bias`) implies that we should not give similar chance for original and augmented image prediction, i.e. accept the predictions from augmented version if and only if it is larger than 0.6 which means it is more confident.
+- Confidence scores: we have fixed the confidence threshold as `0.5` for original image predictions. However, for the flipped version (basically for every test time augmentations we have tried) of the image, we defined a new parameter - `conf_score_bias=0.1` -  which is added to `0.5` to yield a confidence threshold for predictions from the flipped version of an input image. This parameter (`conf_score_bias`) implies that we should not give similar chance for original and augmented image prediction, i.e. accept the predictions from augmented version if and only if it is larger than 0.6 which means it is more confident.
 
 - Combining predictions for different image versions: since we have fed 2 images (original + horizontally flipped) to the model, we get multiple predictions, i.e. we had to merge object bounding boxes. We have used two different nms methods: (we call it) local nms and global nms. Local nms is applied to predictions resulting from the different batch images. Global nms is applied after merging (concatenating) the predictions from original and flipped input images. For local nms we have used `IoU=0.8` and for global nms we have used `IoU=0.5`.
 
-- Post-processing heuristic: during the visual analysis, we found that there are no objects at very top and very bottom part of frame at all. Thus, we have applied this heuristic as post-processing; discard any predictions if y-coordinate was above `365` or below `851`.
+- Post-processing heuristic: during the visual analysis, we found that there are no objects at the very top and very bottom part of the frame at all. Thus, we have applied this heuristic as post-processing; discard any predictions if y-coordinate was above `365` or below `851`.
 
 - Here is the sample output from Object Detection.
 The green box is Car, while the Red box is Pedestrian.
-![object_detection](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/object_detection.gif)
+![object_detection](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/object_detection.gif)
 
 - Here is the sample output from Object Tracking.
 The color change when the assigned box id change.
-![object_tracking](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/object_tracking.gif)
+![object_tracking](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/object_tracking.gif)
 
 # What we have tried and didn't work?
 - Test time augmentations:  "brightening", "darkening", "right crop", "left crop" augmentations did not work well. Only "horizontal flip" helped to increase the overall performance.
@@ -147,19 +147,19 @@ The color change when the assigned box id change.
 
 ## Conclusion on this project
 This competition was really challenging on the technical side (MOT, training setup for the team) and organization side (team of 5, corona circumstances).
-Finishing in the podium was really rewarding as we really hard work on these submissions. Each member was able to learn new skills and tips, and we are looking forward to pursuing our way of implementing ML to solve practical problem with MLT.
+Finishing in the podium was really rewarding as we really hard work on these submissions. Each member was able to learn new skills and tips, and we are looking forward to pursuing our way of implementing ML to solve the practical problems with MLT.
 
 Concerning this project, we do plan to continue to develop it by:
 1. Fine-tuning our solution
 2. **Implementation on edge**:
-We plan to deploy our solution on edge (Jetson Nano - FPGA), and integrate this module to a bike for example. We can also add so GPS, statistic analysis on the traffics, ...
+We plan to deploy our solution on edge (Jetson Nano - FPGA) and integrate this module to a bike for example. We can also add so GPS, statistic analysis on the traffics, ...
 
 ## Lessons learned
-Here is a list of lesson learned (the hard way  ):
+Here is a list of the lesson learned (the hard way):
 
 #### What went well:
 
-- An healthy remote planing and meeting are important: We worked for a total of 15 days (mostly Saturday/Sunday), except for last week of submission. Though the last week was really busy. Everyone came online after office work on video call, which sometimes went all the way till midnight.
+- Healthy remote planing and meeting are important: We worked for a total of 15 days (mostly Saturday/Sunday), except for the last week of submission. Though the last week was really busy. Everyone came online after office work on the video call, which sometimes went all the way till midnight.
 
 - Regular Project Syncup Meetings with a simple format
   - Done Tasks
@@ -175,7 +175,7 @@ Here is a list of lesson learned (the hard way  ):
 - Running the entire pipeline for submission once is quite important to keep team motivation.
 - Documentation of evaluation results in the tabular format while fine-tuning a model.
 
-<img src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/parameter_training.png" alt="parameter_training" width="600"/>
+<img src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/imgs/blob/master/parameter_training.png" alt="parameter_training" width="600"/>
 
 #### What can be improved:
 
