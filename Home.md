@@ -1,6 +1,6 @@
 # Introduction
 
-<img src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/nopic.png" alt="nopic" width="400"/>
+<img style="float: right;" src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/nopic.png" alt="nopic" width="400"/>
 
 
 
