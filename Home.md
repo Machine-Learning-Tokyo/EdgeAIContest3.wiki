@@ -1,6 +1,8 @@
 # Introduction
 
-/Users/alisher/Desktop/mlt.png
+<img src="https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/nopic.png" alt="nopic" width="400"/>
+
+
 
 
 MLT is a Tokyo-based nonprofit organization dedicated to democratizing Machine Learning. We are a team of ML Engineers and Researchers and a community of more than 6000 people.
