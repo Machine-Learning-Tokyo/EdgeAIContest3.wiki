@@ -126,11 +126,11 @@ The disappeared objects are also kept in the tracker for a while and can be matc
 
 - Here is the sample output from Object Detection.
 The green box is Car, while the Red box is Pedestrian.
-![object_detection](object_detection.gif)
+![object_detection](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/object_detection.gif)
 
 - Here is the sample output from Object Tracking.
 The color change when the assigned box id change.
-![object_tracking](object_tracking.gif)
+![object_tracking](https://github.com/Machine-Learning-Tokyo/EdgeAIContest3/blob/master/object_tracking.gif)
 
 # What we have tried and didn't work?
 - Test time augmentations:  "brightening", "darkening", "right crop", "left crop" augmentations did not work well. Only "horizontal flip" helped to increase the overall performance.
